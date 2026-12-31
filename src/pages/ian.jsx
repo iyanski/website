@@ -50,6 +50,16 @@ export default function PersonalWebsiteLayout() {
 
   const projects = [
     {
+      type: "Company",
+      title: "StatsCentral",
+      category: "Sports Data / SaaS Platform",
+      summary:
+        "Leagues lose hours to spreadsheets and chasing teams. StatsCentral runs fixtures, rosters, payments, and live stream overlays from one platform, for 750+ teams and 7,500+ members across 22 sports.",
+      image: statscentralThumb,
+      imagePosition: "object-top",
+      url: "https://statscentral.ph",
+    },
+    {
       type: "Open Source",
       title: "Mulat",
       category: "Education / Free Lessons",
@@ -94,53 +104,52 @@ export default function PersonalWebsiteLayout() {
       image: ucsaThumb,
       url: "https://ucsa.ph",
     },
-    {
-      type: "Company",
-      title: "StatsCentral",
-      category: "Sports Data / SaaS Platform",
-      summary:
-        "Leagues lose hours to spreadsheets and chasing teams. StatsCentral runs fixtures, rosters, payments, and live stream overlays from one platform, for 750+ teams and 7,500+ members across 22 sports.",
-      image: statscentralThumb,
-      imagePosition: "object-top",
-      url: "https://statscentral.ph",
-    },
   ]
+
+  const selectedWork = [
+    { type: "Company", label: "Sports technology" },
+    { type: "Open Source", label: "Open-source products" },
+    { type: "Client", label: "Client work" },
+  ].map(group => ({
+    ...group,
+    projects: projects.filter(project => project.type === group.type),
+  }))
 
   const services = [
     {
-      title: "Find",
-      text: "You see what one process costs today in hours, errors, and delays, and whether AI is worth the investment. Sometimes the answer is no.",
+      title: "Strategy",
+      text: "You see what a problem costs today in hours, errors, and delays, and whether AI or software is worth the investment. Sometimes the answer is no.",
     },
     {
       title: "Build",
       text: "Your team gets a working system inside the tools they already use. Your people approve the decisions that matter.",
     },
     {
-      title: "Run",
-      text: "You get a monthly report against the starting numbers. When something breaks, I fix it.",
+      title: "Production",
+      text: "Your system stays in daily use. You get a monthly report against the starting numbers, and when something breaks, I fix it.",
     },
   ]
 
   const values = [
     {
       step: "01",
-      title: "The business result comes first",
+      title: "Start with the business result",
       text: "We agree on the number that should move before anything gets built.",
     },
     {
       step: "02",
-      title: "It fits your operation",
-      text: "The work connects to the systems and people you already have.",
+      title: "Fit the operation you have",
+      text: "New technology connects to the systems and people you already have.",
     },
     {
       step: "03",
-      title: "Results before scale",
+      title: "Prove it before you scale",
       text: "One team uses it first. You decide whether to expand based on what changed.",
     },
     {
       step: "04",
-      title: "Built to last",
-      text: "You get clear, maintainable work that can grow without starting over.",
+      title: "Build it to last",
+      text: "You get a clear, maintainable system that can grow without starting over.",
     },
   ]
 
@@ -159,14 +168,14 @@ export default function PersonalWebsiteLayout() {
               delay={100}
             >
               <div className="mb-6 inline-flex rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600">
-                It's me, Ian Tusil
+                Technology Leader · Engineer · Product Builder
               </div>
               <h1 className="max-w-4xl text-5xl font-semibold leading-tight tracking-tight text-zinc-950 md:text-6xl">
-                You invested in AI. Where is the return?
+                Turning business challenges into working technology.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-                I help business leaders move from scattered AI trials to results
-                they can measure, one part of the operation at a time.
+                I help business leaders find where AI and software create value,
+                then design, build, and run the systems that deliver it.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -182,7 +191,7 @@ export default function PersonalWebsiteLayout() {
                   className="rounded-full border border-zinc-300 px-6 py-3 text-center text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
                 >
                   {" "}
-                  See the work
+                  Explore my work
                 </a>
               </div>
             </FadeIn>
@@ -197,31 +206,40 @@ export default function PersonalWebsiteLayout() {
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
                     <div>
                       <p className="text-sm font-medium text-zinc-500">
-                        Live today
+                        Selected work
                       </p>
                       <p className="mt-1 text-lg font-semibold text-zinc-950">
-                        Open any of these
+                        Strategy to production
                       </p>
                     </div>
                     <div className="h-3 w-3 rounded-full bg-emerald-500" />
                   </div>
 
                   <ul className="divide-y divide-zinc-100 pt-2">
-                    {projects.map(project => (
-                      <li key={project.title}>
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-baseline justify-between gap-4 py-3.5"
-                        >
-                          <span className="text-sm font-medium text-zinc-900 transition group-hover:text-zinc-500">
-                            {project.title}
-                          </span>
-                          <span className="text-right text-xs text-zinc-500">
-                            {project.type}
-                          </span>
-                        </a>
+                    {selectedWork.map(group => (
+                      <li key={group.type} className="py-5 last:pb-0">
+                        <p className="flex flex-wrap gap-x-5 gap-y-2">
+                          {group.projects.map(project => (
+                            <a
+                              key={project.title}
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-1 text-base font-semibold text-zinc-950 transition hover:text-zinc-500"
+                            >
+                              {project.title}
+                              <span
+                                aria-hidden="true"
+                                className="ml-1 font-normal text-zinc-400"
+                              >
+                                ↗
+                              </span>
+                            </a>
+                          ))}
+                        </p>
+                        <p className="mt-1 text-sm text-zinc-500">
+                          {group.label}
+                        </p>
                       </li>
                     ))}
                   </ul>
@@ -235,9 +253,9 @@ export default function PersonalWebsiteLayout() {
         <section className="border-y border-zinc-200 bg-zinc-50/60">
           <div className="mx-auto grid max-w-7xl gap-6 px-6 py-10 md:grid-cols-3 lg:px-8">
             {[
-              "Every team is trying AI in its own way",
-              "The pilot looked good, then stalled",
-              "No one can show what AI is worth",
+              "The strategy is clear, but nothing has shipped",
+              "The AI pilot looked good, then stalled",
+              "No one can show what the technology is worth",
             ].map((item, i) => (
               <FadeIn key={item} direction="up" delay={i * 100}>
                 <div className="text-sm font-medium text-zinc-600">{item}</div>
@@ -247,19 +265,19 @@ export default function PersonalWebsiteLayout() {
         </section>
 
         {/* Services */}
-        <section id="services" className="mx-auto max-w-7xl px-6 pt-24 lg:px-8">
+        <section id="services" className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
           <FadeIn direction="up">
             <div className="max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
                 Services
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                Prove the return in one part of the business first.
+                One technology lead, from strategy to production.
               </h2>
               <p className="mt-6 text-base leading-8 text-zinc-600">
-                AI may be new to your company, or the first attempt may have
-                stalled. Either way, start small, see the numbers, then decide
-                where to invest next.
+                Plans stall when one group advises and another builds. You get
+                one person who answers for both, starting with one part of the
+                business and the number it should move.
               </p>
             </div>
           </FadeIn>
@@ -282,8 +300,8 @@ export default function PersonalWebsiteLayout() {
           <FadeIn direction="up">
             <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <p className="max-w-xl text-sm leading-7 text-zinc-600">
-                Launching a product for your own customers? I can take it from
-                concept to delivery.
+                Launching a product for your own customers? The same three steps
+                apply.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
@@ -303,82 +321,16 @@ export default function PersonalWebsiteLayout() {
           </FadeIn>
         </section>
 
-        {/* Writing */}
-        <section id="writing" className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
-          <FadeIn direction="up">
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-2xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                  Writing
-                </p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                  Notes on systems, integration, and automation that holds up in
-                  production.
-                </h2>
-              </div>
-              <Link
-                to="/blog"
-                className="shrink-0 self-start rounded-full md:self-auto border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
-              >
-                All articles →
-              </Link>
-            </div>
-          </FadeIn>
-
-          {posts.length === 0 ? (
-            <p className="mt-14 text-zinc-500">No posts yet.</p>
-          ) : (
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {posts.map((post, i) => (
-                <FadeIn key={post.id} direction="up" delay={i * 120}>
-                  <Link
-                    to={`/blog${post.fields.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                  >
-                    <div
-                      className={`relative h-40 bg-gradient-to-br ${
-                        cardAccents[i % cardAccents.length]
-                      }`}
-                    >
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.18),_transparent_60%)]" />
-                      <span className="absolute bottom-4 left-5 rounded-full bg-white/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
-                        Article
-                      </span>
-                    </div>
-
-                    <div className="flex flex-1 flex-col p-7">
-                      <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
-                        <time>{post.frontmatter.date}</time>
-                        <span aria-hidden="true">·</span>
-                        <span>{post.timeToRead} min read</span>
-                      </div>
-                      <h3 className="mt-3 text-lg font-semibold leading-snug text-zinc-950 transition group-hover:text-zinc-600">
-                        {post.frontmatter.title}
-                      </h3>
-                      <p className="mt-3 line-clamp-4 text-sm leading-7 text-zinc-600">
-                        {post.frontmatter.description || post.excerpt}
-                      </p>
-                      <span className="mt-6 inline-flex text-sm font-medium text-zinc-900 transition group-hover:text-zinc-500">
-                        Read more →
-                      </span>
-                    </div>
-                  </Link>
-                </FadeIn>
-              ))}
-            </div>
-          )}
-        </section>
-
         {/* Work */}
         <section id="work" className="bg-zinc-950 text-white">
           <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
             <FadeIn direction="up">
               <div className="max-w-2xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
-                  Selected Projects
+                  Selected work
                 </p>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-                  Real problems, with a live product for each.
+                  Each one started as a problem. Each one is live today.
                 </h2>
               </div>
             </FadeIn>
@@ -453,7 +405,7 @@ export default function PersonalWebsiteLayout() {
                 Approach
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                What you can expect when we work together.
+                How a challenge becomes working technology.
               </h2>
             </FadeIn>
 
@@ -487,15 +439,83 @@ export default function PersonalWebsiteLayout() {
             </FadeIn>
             <FadeIn className="lg:col-span-8" direction="right" delay={150}>
               <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                You work with an engineer who ships.
+                You work with a technology leader who ships.
               </h2>
               <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-600">
-                I'm Ian Tusil. I have built live products for education, public
-                data, sports leagues, and software teams. I bring the same habit
-                to your business: start with the problem, ship something useful,
-                and improve it once people are using it.
+                I'm Ian Tusil, an engineer and product builder. I have taken
+                products from idea to daily use for sports leagues, education,
+                public data, and software teams. You get that same path for your
+                business: a clear decision on what to build, a system your
+                people use, and someone who stays to improve it.
               </p>
             </FadeIn>
+          </div>
+        </section>
+
+        {/* Writing */}
+        <section id="writing" className="border-t border-zinc-200">
+          <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
+            <FadeIn direction="up">
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div className="max-w-2xl">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                    Writing
+                  </p>
+                  <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
+                    Notes for leaders on technology that holds up in production.
+                  </h2>
+                </div>
+                <Link
+                  to="/blog"
+                  className="shrink-0 self-start rounded-full md:self-auto border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
+                >
+                  All articles →
+                </Link>
+              </div>
+            </FadeIn>
+
+            {posts.length === 0 ? (
+              <p className="mt-14 text-zinc-500">No posts yet.</p>
+            ) : (
+              <div className="mt-14 grid gap-6 md:grid-cols-3">
+                {posts.map((post, i) => (
+                  <FadeIn key={post.id} direction="up" delay={i * 120}>
+                    <Link
+                      to={`/blog${post.fields.slug}`}
+                      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                    >
+                      <div
+                        className={`relative h-40 bg-gradient-to-br ${
+                          cardAccents[i % cardAccents.length]
+                        }`}
+                      >
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.18),_transparent_60%)]" />
+                        <span className="absolute bottom-4 left-5 rounded-full bg-white/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
+                          Article
+                        </span>
+                      </div>
+
+                      <div className="flex flex-1 flex-col p-7">
+                        <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
+                          <time>{post.frontmatter.date}</time>
+                          <span aria-hidden="true">·</span>
+                          <span>{post.timeToRead} min read</span>
+                        </div>
+                        <h3 className="mt-3 text-lg font-semibold leading-snug text-zinc-950 transition group-hover:text-zinc-600">
+                          {post.frontmatter.title}
+                        </h3>
+                        <p className="mt-3 line-clamp-4 text-sm leading-7 text-zinc-600">
+                          {post.frontmatter.description || post.excerpt}
+                        </p>
+                        <span className="mt-6 inline-flex text-sm font-medium text-zinc-900 transition group-hover:text-zinc-500">
+                          Read more →
+                        </span>
+                      </div>
+                    </Link>
+                  </FadeIn>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -509,12 +529,12 @@ export default function PersonalWebsiteLayout() {
               <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
                 <div>
                   <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-                    Where should AI pay off first?
+                    Which business challenge comes first?
                   </h2>
                   <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-300">
                     Tell me which part of the business costs you the most time
-                    or money. On a call, we can work out whether AI belongs
-                    there and what to do first.
+                    or money. On a call, we can work out whether technology can
+                    fix it and what to do first.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">

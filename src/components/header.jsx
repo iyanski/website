@@ -5,10 +5,10 @@ import GithubIcon from "./icons/GithubIcon"
 
 const navLinks = [
   { label: "Services", href: "/#services" },
-  { label: "Writing", href: "/#writing" },
   { label: "Work", href: "/#work" },
   { label: "Approach", href: "/#approach" },
   { label: "About", href: "/#about" },
+  { label: "Writing", href: "/#writing" },
 ]
 
 const Header = () => {
