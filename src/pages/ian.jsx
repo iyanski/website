@@ -8,6 +8,13 @@ import cesafiThumb from "../images/cesafi.jpg"
 import ucsaThumb from "../images/ucsa.jpg"
 import walkthroughThumb from "../images/walkthrough.jpg"
 
+const EMAIL_URL = "mailto:hello@iantusil.com"
+
+// Opens an email until there is a booking page. Replace with its link.
+const BOOK_A_CALL_URL = `${EMAIL_URL}?subject=${encodeURIComponent(
+  "Book a call"
+)}`
+
 function FadeIn({ children, className = "", direction, delay }) {
   return <div className={className}>{children}</div>
 }
@@ -96,6 +103,21 @@ export default function PersonalWebsiteLayout() {
       image: statscentralThumb,
       imagePosition: "object-top",
       url: "https://statscentral.ph",
+    },
+  ]
+
+  const services = [
+    {
+      title: "Find",
+      text: "We map one workflow and record how it performs today: hours, errors, or waiting time. You get a clear answer on whether it is worth building.",
+    },
+    {
+      title: "Build",
+      text: "I build that workflow into the tools your team already uses. A person on your side approves the steps that matter.",
+    },
+    {
+      title: "Run",
+      text: "I check the output, fix what breaks, and report every month against the numbers we started with.",
     },
   ]
 
@@ -222,6 +244,64 @@ export default function PersonalWebsiteLayout() {
               </FadeIn>
             ))}
           </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="mx-auto max-w-7xl px-6 pt-24 lg:px-8">
+          <FadeIn direction="up">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                Services
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
+                I put AI to work in one part of your business, measure what
+                changed, and keep it running.
+              </h2>
+              <p className="mt-6 text-base leading-8 text-zinc-600">
+                For teams that already have AI tools but still run on inboxes,
+                spreadsheets, and copy-paste. We start with one workflow, not a
+                company-wide rollout.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {services.map((service, i) => (
+              <FadeIn key={service.title} direction="up" delay={i * 100}>
+                <div className="h-full rounded-[1.75rem] border border-zinc-200 p-7">
+                  <h3 className="text-xl font-semibold text-zinc-950">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-zinc-600">
+                    {service.text}
+                  </p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          <FadeIn direction="up">
+            <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-xl text-sm leading-7 text-zinc-600">
+                Have a product to launch for your own customers? I build those
+                too, from concept to delivery.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={BOOK_A_CALL_URL}
+                  className="rounded-full bg-zinc-900 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-zinc-700"
+                >
+                  Book a call
+                </a>
+                <a
+                  href="#contact"
+                  className="rounded-full border border-zinc-300 px-6 py-3 text-center text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
+                >
+                  Contact me
+                </a>
+              </div>
+            </div>
+          </FadeIn>
         </section>
 
         {/* Writing */}
@@ -444,10 +524,16 @@ export default function PersonalWebsiteLayout() {
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <a
-                    href="mailto:hello@iantusil.com"
+                    href={BOOK_A_CALL_URL}
                     className="rounded-full bg-white px-6 py-3 text-center text-sm font-medium text-zinc-950 transition hover:bg-zinc-200"
                   >
-                    Drop a Message
+                    Book a call
+                  </a>
+                  <a
+                    href={EMAIL_URL}
+                    className="rounded-full border border-white/20 px-6 py-3 text-center text-sm font-medium text-white transition hover:border-white"
+                  >
+                    Email me
                   </a>
                   <a
                     href="https://www.linkedin.com/in/iyanski/"

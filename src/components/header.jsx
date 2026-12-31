@@ -4,6 +4,7 @@ import LinkedInIcon from "./icons/LinkedInIcon"
 import GithubIcon from "./icons/GithubIcon"
 
 const navLinks = [
+  { label: "Services", href: "/#services" },
   { label: "Writing", href: "/#writing" },
   { label: "Work", href: "/#work" },
   { label: "Approach", href: "/#approach" },
