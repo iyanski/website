@@ -54,7 +54,7 @@ export default function PersonalWebsiteLayout() {
       title: "Mulat",
       category: "Education / Free Lessons",
       summary:
-        "Free lessons and practice exams for Filipino children, Kindergarten to Grade 6. Read on a phone or print, in English, Filipino, and Cebuano, with no account needed.",
+        "Children need lessons without a fee or an account in the way. Mulat gives Filipino children free lessons and practice exams, Kindergarten to Grade 6, in English, Filipino, and Cebuano.",
       image: mulatThumb,
       url: "https://mulat.ph",
     },
@@ -63,7 +63,7 @@ export default function PersonalWebsiteLayout() {
       title: "PlaceCheck",
       category: "Civic Tech / Open Data",
       summary:
-        "What it is like to live at any address in the Philippines. Schools, transport, flood risk, and more in one report, with every source named.",
+        "Checking an area before you move means digging through scattered public data. PlaceCheck puts schools, transport, flood risk, and more in one report for any address in the Philippines.",
       image: placecheckThumb,
       url: "https://placecheck.bettergov.ph",
     },
@@ -72,7 +72,7 @@ export default function PersonalWebsiteLayout() {
       title: "Walkthrough",
       category: "Developer Tools / Video Automation",
       summary:
-        "A CLI that turns a feature brief into a narrated tutorial video of your running web app. It drives Chrome, redacts sensitive fields, drafts narration, and renders a captioned 1080p MP4 locally on your Mac.",
+        "Tutorial videos take time to record and go stale when the product changes. Walkthrough turns a feature brief into a narrated, captioned video of your running web app, with sensitive fields redacted.",
       image: walkthroughThumb,
       url: "https://exiscosoft.github.io/walkthrough/",
     },
@@ -81,7 +81,7 @@ export default function PersonalWebsiteLayout() {
       title: "CESAFI",
       category: "Collegiate Sports / League Website",
       summary:
-        "The official digital home of the Cebu Schools Athletic Foundation. Live scores, schedules, standings, athlete profiles, and game highlights across 14 collegiate and high school sports.",
+        "Fans of 14 school sports need one place to follow the season. The official site of the Cebu Schools Athletic Foundation brings together live scores, schedules, standings, athlete profiles, and highlights.",
       image: cesafiThumb,
       url: "https://cesafi.ph",
     },
@@ -90,7 +90,7 @@ export default function PersonalWebsiteLayout() {
       title: "UCSA",
       category: "Grassroots Sports / League Website",
       summary:
-        "The official site of United Collegiate and Schools Athletics. Schedules, standings, stats, teams, and news for a new basketball league with 14U, 18U, and 23U divisions, built on StatsCentral.",
+        "A new league needs one place that teams and fans can trust. The official site of United Collegiate and Schools Athletics covers schedules, standings, stats, and news for its 14U, 18U, and 23U basketball divisions.",
       image: ucsaThumb,
       url: "https://ucsa.ph",
     },
@@ -99,7 +99,7 @@ export default function PersonalWebsiteLayout() {
       title: "StatsCentral",
       category: "Sports Data / SaaS Platform",
       summary:
-        "The operating system for modern sports leagues. StatsCentral runs fixtures, rosters, payments, and live stream overlays from one platform, powering 750+ teams and 7,500+ members across 22 sports.",
+        "Leagues lose hours to spreadsheets and chasing teams. StatsCentral runs fixtures, rosters, payments, and live stream overlays from one platform, for 750+ teams and 7,500+ members across 22 sports.",
       image: statscentralThumb,
       imagePosition: "object-top",
       url: "https://statscentral.ph",
@@ -109,38 +109,38 @@ export default function PersonalWebsiteLayout() {
   const services = [
     {
       title: "Find",
-      text: "We map one workflow and record how it performs today: hours, errors, or waiting time. You get a clear answer on whether it is worth building.",
+      text: "You learn what the workflow costs you today in hours, errors, or waiting time, and whether it is worth fixing. Sometimes the answer is no.",
     },
     {
       title: "Build",
-      text: "I build that workflow into the tools your team already uses. A person on your side approves the steps that matter.",
+      text: "Your team gets the fix inside the tools they already use. Your people approve the steps that matter.",
     },
     {
       title: "Run",
-      text: "I check the output, fix what breaks, and report every month against the numbers we started with.",
+      text: "You get a monthly report against the numbers we started with. When something breaks, I fix it.",
     },
   ]
 
   const values = [
     {
       step: "01",
-      title: "Built for real-world use",
-      text: "Projects shaped around actual business problems, workflows, and customer needs.",
+      title: "The problem comes first",
+      text: "We agree on what should get better before anything gets built.",
     },
     {
       step: "02",
-      title: "Systems-minded execution",
-      text: "Work that combines product thinking, engineering discipline, and operational clarity.",
+      title: "It fits how you work",
+      text: "The fix connects to the tools and people you already have.",
     },
     {
       step: "03",
-      title: "From concept to delivery",
-      text: "A portfolio spanning software products, startup ideas, automation, and platform design.",
+      title: "Something live early",
+      text: "You start using a small working piece, then we improve it from what your team finds.",
     },
     {
       step: "04",
-      title: "Clean and scalable",
-      text: "Solutions designed with maintainability, usability, and long-term growth in mind.",
+      title: "Built to last",
+      text: "You get clear, maintainable work that can grow without starting over.",
     },
   ]
 
@@ -162,27 +162,28 @@ export default function PersonalWebsiteLayout() {
                 It's me, Ian Tusil
               </div>
               <h1 className="max-w-4xl text-5xl font-semibold leading-tight tracking-tight text-zinc-950 md:text-6xl">
-                I build digital products, platforms, and systems for modern
-                businesses.
+                Your team has AI. The work still runs on{" "}
+                <span className="whitespace-nowrap">copy-paste.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-                This site is a curated showcase of my work across software
-                products, startup ventures, automation, integrations, and
-                digital business ideas.
+                I find the one workflow costing you the most time, fix it with
+                software and AI, and show you the numbers before and after.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                 <a
-                  href="#work"
+                  href={BOOK_A_CALL_URL}
                   className="rounded-full bg-zinc-900 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-zinc-700"
                 >
-                  Explore my work
+                  {" "}
+                  Book a call
                 </a>
                 <a
-                  href="#about"
+                  href="#work"
                   className="rounded-full border border-zinc-300 px-6 py-3 text-center text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
                 >
-                  About me
+                  {" "}
+                  See the work
                 </a>
               </div>
             </FadeIn>
@@ -197,10 +198,10 @@ export default function PersonalWebsiteLayout() {
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
                     <div>
                       <p className="text-sm font-medium text-zinc-500">
-                        At a glance
+                        Live today
                       </p>
                       <p className="mt-1 text-lg font-semibold text-zinc-950">
-                        Portfolio highlights
+                        Open any of these
                       </p>
                     </div>
                     <div className="h-3 w-3 rounded-full bg-emerald-500" />
@@ -235,9 +236,9 @@ export default function PersonalWebsiteLayout() {
         <section className="border-y border-zinc-200 bg-zinc-50/60">
           <div className="mx-auto grid max-w-7xl gap-6 px-6 py-10 md:grid-cols-3 lg:px-8">
             {[
-              "Software products and startup ventures",
-              "Automation, integration, and systems thinking",
-              "A focused portfolio with business-oriented execution",
+              "The same data gets typed into three tools",
+              "The AI pilot never got past the demo",
+              "Nobody can say what AI is saving you",
             ].map((item, i) => (
               <FadeIn key={item} direction="up" delay={i * 100}>
                 <div className="text-sm font-medium text-zinc-600">{item}</div>
@@ -254,13 +255,11 @@ export default function PersonalWebsiteLayout() {
                 Services
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                I put AI to work in one part of your business, measure what
-                changed, and keep it running.
+                Start with the one workflow that eats your week.
               </h2>
               <p className="mt-6 text-base leading-8 text-zinc-600">
-                For teams that already have AI tools but still run on inboxes,
-                spreadsheets, and copy-paste. We start with one workflow, not a
-                company-wide rollout.
+                You do not need a company-wide AI rollout. Fix one workflow, see
+                what changed, then decide what comes next.
               </p>
             </div>
           </FadeIn>
@@ -283,8 +282,8 @@ export default function PersonalWebsiteLayout() {
           <FadeIn direction="up">
             <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <p className="max-w-xl text-sm leading-7 text-zinc-600">
-                Have a product to launch for your own customers? I build those
-                too, from concept to delivery.
+                Launching a product for your own customers? I can take it from
+                concept to delivery.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
@@ -379,8 +378,7 @@ export default function PersonalWebsiteLayout() {
                   Selected Projects
                 </p>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-                  A portfolio of projects, companies, and product ideas shaped
-                  by strategy, engineering, and execution.
+                  Real problems, with a live product for each.
                 </h2>
               </div>
             </FadeIn>
@@ -455,8 +453,7 @@ export default function PersonalWebsiteLayout() {
                 Approach
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                The principles behind the way I design, build, and present my
-                work.
+                What you can expect when we work together.
               </h2>
             </FadeIn>
 
@@ -490,15 +487,13 @@ export default function PersonalWebsiteLayout() {
             </FadeIn>
             <FadeIn className="lg:col-span-8" direction="right" delay={150}>
               <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                I'm a builder focused on practical digital products, thoughtful
-                systems, and execution that creates real value.
+                You work with an engineer who ships.
               </h2>
               <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-600">
-                My portfolio brings together startup concepts, software
-                platforms, automation work, and integration-driven projects. The
-                common thread is a strong focus on business utility, clean
-                execution, and building things that are both useful and
-                scalable.
+                I'm Ian Tusil. I have built live products for education, public
+                data, sports leagues, and software teams. I bring the same habit
+                to your business: start with the problem, ship something useful,
+                and improve it once people are using it.
               </p>
             </FadeIn>
           </div>
@@ -514,12 +509,12 @@ export default function PersonalWebsiteLayout() {
               <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
                 <div>
                   <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-                    Interested in my work or want to explore a collaboration?
+                    What is slowing your team down?
                   </h2>
                   <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-300">
-                    I'm open to conversations around product development,
-                    systems design, automation, integrations, and digital
-                    business opportunities.
+                    Tell me about the task everyone complains about. On a call,
+                    we can work out whether it is worth fixing and what to do
+                    first.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">

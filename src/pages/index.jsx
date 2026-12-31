@@ -6,7 +6,7 @@ export const Head = () => (
   <>
     <Seo
       title="IanTusil — Systems that make work flow"
-      description="I build systems that connect tools, data, and teams so work flows naturally. I help startups grow faster through thoughtful automation and clean design."
+      description="Your team has AI, but the work still runs on copy-paste. I fix one workflow at a time and measure what changed."
     />
     <meta name="theme-color" content="#0f172a" />
     <meta
@@ -15,7 +15,7 @@ export const Head = () => (
     />
     <meta
       property="og:description"
-      content="I build systems that connect tools, data, and teams so work flows naturally."
+      content="Your team has AI, but the work still runs on copy-paste. I fix one workflow at a time and measure what changed."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://iantusil.com" />
@@ -26,7 +26,7 @@ export const Head = () => (
     />
     <meta
       name="twitter:description"
-      content="I help startups grow faster through thoughtful automation and clean design."
+      content="Your team has AI, but the work still runs on copy-paste. I fix one workflow at a time and measure what changed."
     />
     <script type="application/ld+json">
       {JSON.stringify({
