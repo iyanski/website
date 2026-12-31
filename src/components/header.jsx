@@ -4,10 +4,11 @@ import LinkedInIcon from "./icons/LinkedInIcon"
 import GithubIcon from "./icons/GithubIcon"
 
 const navLinks = [
-  { label: "Writing", href: "/#writing" },
+  { label: "Services", href: "/#services" },
   { label: "Work", href: "/#work" },
   { label: "Approach", href: "/#approach" },
   { label: "About", href: "/#about" },
+  { label: "Writing", href: "/#writing" },
 ]
 
 const Header = () => {

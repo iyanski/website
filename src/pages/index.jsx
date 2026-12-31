@@ -5,36 +5,36 @@ import PersonalWebsiteLayout from "./ian"
 export const Head = () => (
   <>
     <Seo
-      title="IanTusil — Systems that make work flow"
-      description="I build systems that connect tools, data, and teams so work flows naturally. I help startups grow faster through thoughtful automation and clean design."
+      title="Turning business challenges into working technology"
+      description="For leaders with a business challenge that technology should solve. From strategy to production, with numbers before and after."
     />
     <meta name="theme-color" content="#0f172a" />
     <meta
       property="og:title"
-      content="IanTusil — Build systems that make work flow"
+      content="Ian Tusil: Turning business challenges into working technology"
     />
     <meta
       property="og:description"
-      content="I build systems that connect tools, data, and teams so work flows naturally."
+      content="For leaders with a business challenge that technology should solve. From strategy to production, with numbers before and after."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://iantusil.com" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="IanTusil — Systems that make work flow"
+      content="Turning business challenges into working technology"
     />
     <meta
       name="twitter:description"
-      content="I help startups grow faster through thoughtful automation and clean design."
+      content="For leaders with a business challenge that technology should solve. From strategy to production, with numbers before and after."
     />
     <script type="application/ld+json">
       {JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
-        name: "IanTusil",
+        name: "Ian Tusil",
         description:
-          "Builder of systems that connect tools, data, and teams to make work flow naturally.",
+          "Technology leader, engineer, and product builder who takes ideas from strategy to production.",
         url: "https://iantusil.com",
         sameAs: [
           "https://www.linkedin.com/in/iyanski",
