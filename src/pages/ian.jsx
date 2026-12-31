@@ -5,6 +5,7 @@ import mulatThumb from "../images/mulat.jpg"
 import placecheckThumb from "../images/placecheck.jpg"
 import statscentralThumb from "../images/statscentral.jpg"
 import cesafiThumb from "../images/cesafi.jpg"
+import ucsaThumb from "../images/ucsa.jpg"
 import walkthroughThumb from "../images/walkthrough.jpg"
 
 function FadeIn({ children, className = "", direction, delay }) {
@@ -40,7 +41,6 @@ export default function PersonalWebsiteLayout() {
 
   const posts = allMarkdownRemark.nodes
 
-  // Newest first. The first two get the wide cards in the Work section.
   const projects = [
     {
       type: "Open Source",
@@ -61,6 +61,15 @@ export default function PersonalWebsiteLayout() {
       url: "https://placecheck.bettergov.ph",
     },
     {
+      type: "Open Source",
+      title: "Walkthrough",
+      category: "Developer Tools / Video Automation",
+      summary:
+        "A CLI that turns a feature brief into a narrated tutorial video of your running web app. It drives Chrome, redacts sensitive fields, drafts narration, and renders a captioned 1080p MP4 locally on your Mac.",
+      image: walkthroughThumb,
+      url: "https://exiscosoft.github.io/walkthrough/",
+    },
+    {
       type: "Client",
       title: "CESAFI",
       category: "Collegiate Sports / League Website",
@@ -70,13 +79,13 @@ export default function PersonalWebsiteLayout() {
       url: "https://cesafi.ph",
     },
     {
-      type: "Open Source",
-      title: "Walkthrough",
-      category: "Developer Tools / Video Automation",
+      type: "Client",
+      title: "UCSA",
+      category: "Grassroots Sports / League Website",
       summary:
-        "A CLI that turns a feature brief into a narrated tutorial video of your running web app. It drives Chrome, redacts sensitive fields, drafts narration, and renders a captioned 1080p MP4 locally on your Mac.",
-      image: walkthroughThumb,
-      url: "https://exiscosoft.github.io/walkthrough/",
+        "The official site of United Collegiate and Schools Athletics. Schedules, standings, stats, teams, and news for a new basketball league with 14U, 18U, and 23U divisions, built on StatsCentral.",
+      image: ucsaThumb,
+      url: "https://ucsa.ph",
     },
     {
       type: "Company",
@@ -296,10 +305,8 @@ export default function PersonalWebsiteLayout() {
               </div>
             </FadeIn>
 
-            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, index) => {
-                const isWide = index < 2
-                const isLast = index === projects.length - 1
                 const Card = project.url ? "a" : "div"
                 const linkProps = project.url
                   ? {
@@ -311,9 +318,6 @@ export default function PersonalWebsiteLayout() {
                 return (
                   <FadeIn
                     key={`${project.title}-${index}`}
-                    className={`${isWide ? "lg:col-span-3" : "lg:col-span-2"} ${
-                      isLast ? "md:col-span-2" : ""
-                    }`}
                     direction="up"
                     delay={index * 150}
                   >
@@ -332,7 +336,7 @@ export default function PersonalWebsiteLayout() {
                           loading="lazy"
                           className={`mb-8 h-44 w-full rounded-[1.25rem] border border-white/10 object-cover ${
                             project.imagePosition || "object-left-top"
-                          } ${isWide ? "lg:h-64" : ""}`}
+                          }`}
                         />
                       ) : (
                         <div className="mb-8 flex h-44 items-center justify-center rounded-[1.25rem] border border-white/10 bg-gradient-to-br from-white/10 to-white/0">
