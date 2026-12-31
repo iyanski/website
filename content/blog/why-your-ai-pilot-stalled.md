@@ -1,6 +1,6 @@
 ---
 title: "Why Your AI Pilot Stalled, and What It Takes to Reach Production"
-date: "2027-01-12"
+date: "2026-12-31"
 description: "A good demo proves AI can work. Four decisions turn it into something your business can depend on."
 ---
 
