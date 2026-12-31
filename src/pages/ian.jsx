@@ -1,7 +1,8 @@
 import React from "react"
 import { Link, graphql, useStaticQuery } from "gatsby"
-import LinkedInIcon from "../components/icons/LinkedInIcon"
-import GithubIcon from "../components/icons/GithubIcon"
+import Header from "../components/header"
+import mulatThumb from "../images/mulat.jpg"
+import placecheckThumb from "../images/placecheck.jpg"
 import statscentralThumb from "../images/statscentral.jpg"
 import cesafiThumb from "../images/cesafi.jpg"
 import walkthroughThumb from "../images/walkthrough.jpg"
@@ -39,47 +40,52 @@ export default function PersonalWebsiteLayout() {
 
   const posts = allMarkdownRemark.nodes
 
-  const showcaseItems = [
+  // Newest first. The first two get the wide cards in the Work section.
+  const projects = [
     {
-      type: "Client",
-      title: "CESAFI",
-      description:
-        "The official digital home of the Cebu Schools Athletic Foundation. Live scores, schedules, standings, athlete profiles, and game highlights across 14 collegiate and high school sports.",
+      type: "Open Source",
+      title: "Mulat",
+      category: "Education / Free Lessons",
+      summary:
+        "Free lessons and practice exams for Filipino children, Kindergarten to Grade 6. Read on a phone or print, in English, Filipino, and Cebuano, with no account needed.",
+      image: mulatThumb,
+      url: "https://mulat.ph",
     },
     {
       type: "Open Source",
-      title: "Walkthrough",
-      description:
-        "A CLI that turns a feature brief into a narrated tutorial video of your running web app. It drives Chrome, redacts sensitive fields, drafts narration, and renders a captioned 1080p MP4 locally on your Mac.",
+      title: "PlaceCheck",
+      category: "Civic Tech / Open Data",
+      summary:
+        "What it is like to live at any address in the Philippines. Schools, transport, flood risk, and more in one report, with every source named.",
+      image: placecheckThumb,
+      url: "https://placecheck.bettergov.ph",
     },
     {
-      type: "Company",
-      title: "StatsCentral",
-      description:
-        "The operating system for modern sports leagues. StatsCentral runs fixtures, rosters, payments, and live stream overlays from one platform, powering 750+ teams and 7,500+ members across 22 sports.",
-    },
-  ]
-
-  const projects = [
-    {
+      type: "Client",
       title: "CESAFI",
       category: "Collegiate Sports / League Website",
-      summary: showcaseItems[0].description,
+      summary:
+        "The official digital home of the Cebu Schools Athletic Foundation. Live scores, schedules, standings, athlete profiles, and game highlights across 14 collegiate and high school sports.",
       image: cesafiThumb,
       url: "https://cesafi.ph",
     },
     {
+      type: "Open Source",
       title: "Walkthrough",
       category: "Developer Tools / Video Automation",
-      summary: showcaseItems[1].description,
+      summary:
+        "A CLI that turns a feature brief into a narrated tutorial video of your running web app. It drives Chrome, redacts sensitive fields, drafts narration, and renders a captioned 1080p MP4 locally on your Mac.",
       image: walkthroughThumb,
       url: "https://exiscosoft.github.io/walkthrough/",
     },
     {
+      type: "Company",
       title: "StatsCentral",
       category: "Sports Data / SaaS Platform",
-      summary: showcaseItems[2].description,
+      summary:
+        "The operating system for modern sports leagues. StatsCentral runs fixtures, rosters, payments, and live stream overlays from one platform, powering 750+ teams and 7,500+ members across 22 sports.",
       image: statscentralThumb,
+      imagePosition: "object-top",
       url: "https://statscentral.ph",
     },
   ]
@@ -109,76 +115,7 @@ export default function PersonalWebsiteLayout() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-900 antialiased">
-      <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-          <a
-            href="#home"
-            className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-900"
-          >
-            ian tusil
-          </a>
-
-          <nav className="hidden items-center gap-8 md:flex">
-            <a
-              href="#writing"
-              className="text-sm text-zinc-600 transition hover:text-zinc-900"
-            >
-              Writing
-            </a>
-            <a
-              href="#work"
-              className="text-sm text-zinc-600 transition hover:text-zinc-900"
-            >
-              Work
-            </a>
-            <a
-              href="#approach"
-              className="text-sm text-zinc-600 transition hover:text-zinc-900"
-            >
-              Approach
-            </a>
-            <a
-              href="#about"
-              className="text-sm text-zinc-600 transition hover:text-zinc-900"
-            >
-              About
-            </a>
-            <Link
-              to="/blog"
-              className="text-sm text-zinc-600 transition hover:text-zinc-900"
-            >
-              Blog
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://www.linkedin.com/in/iyanski/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-500 transition hover:text-zinc-900"
-              aria-label="LinkedIn"
-            >
-              <LinkedInIcon />
-            </a>
-            <a
-              href="https://github.com/iyanski"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-500 transition hover:text-zinc-900"
-              aria-label="GitHub"
-            >
-              <GithubIcon />
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-700"
-            >
-              Contact
-            </a>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       <main id="home">
         {/* Hero */}
@@ -206,13 +143,13 @@ export default function PersonalWebsiteLayout() {
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="#work"
-                  className="rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-zinc-700"
+                  className="rounded-full bg-zinc-900 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-zinc-700"
                 >
                   Explore my work
                 </a>
                 <a
                   href="#about"
-                  className="rounded-full border border-zinc-300 px-6 py-3 text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
+                  className="rounded-full border border-zinc-300 px-6 py-3 text-center text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
                 >
                   About me
                 </a>
@@ -238,27 +175,25 @@ export default function PersonalWebsiteLayout() {
                     <div className="h-3 w-3 rounded-full bg-emerald-500" />
                   </div>
 
-                  <div className="space-y-4 pt-5">
-                    {showcaseItems.map(item => (
-                      <div
-                        key={item.title}
-                        className="flex items-start gap-3 rounded-2xl border border-zinc-100 p-4"
-                      >
-                        <div className="mt-1 h-2.5 w-2.5 rounded-full bg-zinc-900" />
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
-                            {item.type}
-                          </p>
-                          <p className="mt-1 text-sm font-medium text-zinc-900">
-                            {item.title}
-                          </p>
-                          <p className="mt-2 text-sm leading-6 text-zinc-600">
-                            {item.description}
-                          </p>
-                        </div>
-                      </div>
+                  <ul className="divide-y divide-zinc-100 pt-2">
+                    {projects.map(project => (
+                      <li key={project.title}>
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-baseline justify-between gap-4 py-3.5"
+                        >
+                          <span className="text-sm font-medium text-zinc-900 transition group-hover:text-zinc-500">
+                            {project.title}
+                          </span>
+                          <span className="text-right text-xs text-zinc-500">
+                            {project.type}
+                          </span>
+                        </a>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </FadeIn>
@@ -295,7 +230,7 @@ export default function PersonalWebsiteLayout() {
               </div>
               <Link
                 to="/blog"
-                className="shrink-0 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
+                className="shrink-0 self-start rounded-full md:self-auto border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:border-zinc-900"
               >
                 All articles →
               </Link>
@@ -361,8 +296,10 @@ export default function PersonalWebsiteLayout() {
               </div>
             </FadeIn>
 
-            <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
               {projects.map((project, index) => {
+                const isWide = index < 2
+                const isLast = index === projects.length - 1
                 const Card = project.url ? "a" : "div"
                 const linkProps = project.url
                   ? {
@@ -374,6 +311,9 @@ export default function PersonalWebsiteLayout() {
                 return (
                   <FadeIn
                     key={`${project.title}-${index}`}
+                    className={`${isWide ? "lg:col-span-3" : "lg:col-span-2"} ${
+                      isLast ? "md:col-span-2" : ""
+                    }`}
                     direction="up"
                     delay={index * 150}
                   >
@@ -390,7 +330,9 @@ export default function PersonalWebsiteLayout() {
                           src={project.image}
                           alt={`${project.title} website`}
                           loading="lazy"
-                          className="mb-8 h-44 w-full rounded-[1.25rem] border border-white/10 object-cover object-top"
+                          className={`mb-8 h-44 w-full rounded-[1.25rem] border border-white/10 object-cover ${
+                            project.imagePosition || "object-left-top"
+                          } ${isWide ? "lg:h-64" : ""}`}
                         />
                       ) : (
                         <div className="mb-8 flex h-44 items-center justify-center rounded-[1.25rem] border border-white/10 bg-gradient-to-br from-white/10 to-white/0">
@@ -499,13 +441,13 @@ export default function PersonalWebsiteLayout() {
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <a
                     href="mailto:hello@iantusil.com"
-                    className="rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200"
+                    className="rounded-full bg-white px-6 py-3 text-center text-sm font-medium text-zinc-950 transition hover:bg-zinc-200"
                   >
                     Drop a Message
                   </a>
                   <a
                     href="https://www.linkedin.com/in/iyanski/"
-                    className="rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white transition hover:border-white"
+                    className="rounded-full border border-white/20 px-6 py-3 text-center text-sm font-medium text-white transition hover:border-white"
                   >
                     LinkedIn
                   </a>
