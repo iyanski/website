@@ -2,6 +2,7 @@ import React from "react"
 import { Link, graphql } from "gatsby"
 import { Helmet } from "react-helmet"
 import Layout from "../components/layout"
+import { imageMeta } from "../og/image-meta"
 
 const BlogPage = ({ data }) => {
   const posts = data.allMarkdownRemark.nodes
@@ -22,7 +23,11 @@ const BlogPage = ({ data }) => {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iantusil.com/blog" />
         <meta property="og:site_name" content="IanTusil" />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
+        {imageMeta(
+          "/og/blog.png",
+          "Ian Tusil: Thoughts on systems, automation, and building things that work"
+        )}
         <meta name="twitter:title" content="Blog | IanTusil" />
         <meta
           name="twitter:description"

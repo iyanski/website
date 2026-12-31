@@ -2,8 +2,9 @@ import React from "react"
 import { Link, graphql } from "gatsby"
 import { Helmet } from "react-helmet"
 import Layout from "../components/layout"
+import { imageMeta, imageUrl } from "../og/image-meta"
 
-const BlogPost = ({ data }) => {
+const BlogPost = ({ data, pageContext }) => {
   const post = data.markdownRemark
   const { title, date } = post.frontmatter
   const excerpt =
@@ -26,6 +27,7 @@ const BlogPost = ({ data }) => {
         <meta property="article:published_time" content={date} />
         <meta property="article:author" content="IanTusil" />
         <meta name="twitter:card" content="summary_large_image" />
+        {imageMeta(pageContext.ogImage, title)}
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={excerpt} />
         <meta name="twitter:creator" content="@iyanski" />
@@ -35,6 +37,7 @@ const BlogPost = ({ data }) => {
             "@type": "BlogPosting",
             headline: title,
             description: excerpt,
+            image: imageUrl(pageContext.ogImage),
             author: { "@type": "Person", name: "IanTusil", url: siteUrl },
             publisher: {
               "@type": "Organization",
