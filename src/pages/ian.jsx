@@ -109,33 +109,33 @@ export default function PersonalWebsiteLayout() {
   const services = [
     {
       title: "Find",
-      text: "You learn what the workflow costs you today in hours, errors, or waiting time, and whether it is worth fixing. Sometimes the answer is no.",
+      text: "You see what one process costs today in hours, errors, and delays, and whether AI is worth the investment. Sometimes the answer is no.",
     },
     {
       title: "Build",
-      text: "Your team gets the fix inside the tools they already use. Your people approve the steps that matter.",
+      text: "Your team gets a working system inside the tools they already use. Your people approve the decisions that matter.",
     },
     {
       title: "Run",
-      text: "You get a monthly report against the numbers we started with. When something breaks, I fix it.",
+      text: "You get a monthly report against the starting numbers. When something breaks, I fix it.",
     },
   ]
 
   const values = [
     {
       step: "01",
-      title: "The problem comes first",
-      text: "We agree on what should get better before anything gets built.",
+      title: "The business result comes first",
+      text: "We agree on the number that should move before anything gets built.",
     },
     {
       step: "02",
-      title: "It fits how you work",
-      text: "The fix connects to the tools and people you already have.",
+      title: "It fits your operation",
+      text: "The work connects to the systems and people you already have.",
     },
     {
       step: "03",
-      title: "Something live early",
-      text: "You start using a small working piece, then we improve it from what your team finds.",
+      title: "Results before scale",
+      text: "One team uses it first. You decide whether to expand based on what changed.",
     },
     {
       step: "04",
@@ -162,12 +162,11 @@ export default function PersonalWebsiteLayout() {
                 It's me, Ian Tusil
               </div>
               <h1 className="max-w-4xl text-5xl font-semibold leading-tight tracking-tight text-zinc-950 md:text-6xl">
-                Your team has AI. The work still runs on{" "}
-                <span className="whitespace-nowrap">copy-paste.</span>
+                You invested in AI. Where is the return?
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-                I find the one workflow costing you the most time, fix it with
-                software and AI, and show you the numbers before and after.
+                I help business leaders move from scattered AI trials to results
+                they can measure, one part of the operation at a time.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -236,9 +235,9 @@ export default function PersonalWebsiteLayout() {
         <section className="border-y border-zinc-200 bg-zinc-50/60">
           <div className="mx-auto grid max-w-7xl gap-6 px-6 py-10 md:grid-cols-3 lg:px-8">
             {[
-              "The same data gets typed into three tools",
-              "The AI pilot never got past the demo",
-              "Nobody can say what AI is saving you",
+              "Every team is trying AI in its own way",
+              "The pilot looked good, then stalled",
+              "No one can show what AI is worth",
             ].map((item, i) => (
               <FadeIn key={item} direction="up" delay={i * 100}>
                 <div className="text-sm font-medium text-zinc-600">{item}</div>
@@ -255,11 +254,12 @@ export default function PersonalWebsiteLayout() {
                 Services
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-                Start with the one workflow that eats your week.
+                Prove the return in one part of the business first.
               </h2>
               <p className="mt-6 text-base leading-8 text-zinc-600">
-                You do not need a company-wide AI rollout. Fix one workflow, see
-                what changed, then decide what comes next.
+                AI may be new to your company, or the first attempt may have
+                stalled. Either way, start small, see the numbers, then decide
+                where to invest next.
               </p>
             </div>
           </FadeIn>
@@ -509,12 +509,12 @@ export default function PersonalWebsiteLayout() {
               <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
                 <div>
                   <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-                    What is slowing your team down?
+                    Where should AI pay off first?
                   </h2>
                   <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-300">
-                    Tell me about the task everyone complains about. On a call,
-                    we can work out whether it is worth fixing and what to do
-                    first.
+                    Tell me which part of the business costs you the most time
+                    or money. On a call, we can work out whether AI belongs
+                    there and what to do first.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
